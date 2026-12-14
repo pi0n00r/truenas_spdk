@@ -1,4 +1,8 @@
 #!/usr/bin/make -f
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
@@ -58,6 +62,11 @@ override_dh_missing:
 
 override_dh_fixperms:
 	dh_fixperms
+
+# A fresh installation has no NVMe-oF target and may not reserve DPDK hugepages.
+# Keep the service available for explicit activation without starting it by default.
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start
 
 %:
 	dh $@ --with python3
