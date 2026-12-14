@@ -1,3 +1,7 @@
+# AI-NOTICE:Schema-Version=0.1
+# AI-NOTICE:License=BSD-3-Clause
+# AI-NOTICE:Project=genasis
+# AI-NOTICE:Repository=https://github.com/pi0n00r/genasis
 Source: spdk
 Section: net
 Priority: optional
@@ -48,7 +52,6 @@ Depends:
  libjson-c5,
  libuuid1,
  libkeyutils1,
- libaio1,
  libnettle8,
  liburing2,
  libacl1,
@@ -58,7 +61,6 @@ Depends:
  zlib1g,
  libxml2,
  libnl-route-3-200,
- libicu72,
  ${misc:Depends},
  ${python3:Depends},
  ${shlibs:Depends}
