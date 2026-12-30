@@ -11,7 +11,13 @@ include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/pkg-info.mk
 
 # CFLAGS += -D_FORTIFY_SOURCE=2
-export DPDKBUILD_FLAGS="-Dcpu_instruction_set=generic"
+# DPDK and SPDK must use the appliance build profile together. DPDK's
+# generic x86-64 setting itself resolves to corei7, so match that when no
+# explicit -march target was requested. Named targets and explicit -march=
+# flags pass through to both build systems without a target allow list.
+profile_march = $(lastword $(patsubst -march=%,%,$(filter -march=%,$(GENASIS_CPU_PROFILE))))
+profile_target = $(if $(profile_march),$(profile_march),$(if $(filter generic,$(GENASIS_CPU_PROFILE)),corei7,$(if $(GENASIS_CPU_PROFILE),$(GENASIS_CPU_PROFILE),corei7)))
+export DPDKBUILD_FLAGS="-Dcpu_instruction_set=$(profile_target)"
 
 DESTDIR=$(CURDIR)/debian/tmp
 
@@ -20,6 +26,7 @@ export am_cv_python_pythondir=/usr/lib/python3/dist-packages
 export am_cv_python_pyexecdir=/usr/lib/python3/dist-packages
 
 confflags = \
+	--target-arch=$(profile_target) \
 	--prefix=/usr \
 	--libdir=/usr/lib/x86_64-linux-gnu \
 	--with-rdma \
