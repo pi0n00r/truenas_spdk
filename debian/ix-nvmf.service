@@ -1,10 +1,6 @@
 [Unit]
 Description=NVMe-oF(SPDK)
 After=network.target middlewared.service
-# The packaged SPDK/DPDK x86-64 baseline is corei7.
-ConditionCPUFeature=ssse3
-ConditionCPUFeature=sse4_2
-ConditionCPUFeature=popcnt
 
 [Service]
 ExecStartPre=-midclt call nvmet.spdk.setup
