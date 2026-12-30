@@ -11,6 +11,9 @@ include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/pkg-info.mk
 
 # CFLAGS += -D_FORTIFY_SOURCE=2
+# DPDK generic on x86-64 selects corei7 (SSE4.2/SSSE3). Compile SPDK
+# objects that include DPDK headers to that same baseline, independent of
+# the builder CPU. This does not set the appliance-wide CPU target.
 export DPDKBUILD_FLAGS="-Dcpu_instruction_set=generic"
 
 DESTDIR=$(CURDIR)/debian/tmp
@@ -20,6 +23,7 @@ export am_cv_python_pythondir=/usr/lib/python3/dist-packages
 export am_cv_python_pyexecdir=/usr/lib/python3/dist-packages
 
 confflags = \
+	--target-arch=corei7 \
 	--prefix=/usr \
 	--libdir=/usr/lib/x86_64-linux-gnu \
 	--with-rdma \
